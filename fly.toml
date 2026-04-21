@@ -1,0 +1,46 @@
+app = "pinkyrua-xmpp-prosody"   # cambia este nombre, debe ser único en fly.io
+primary_region = "mia"    # Miami — buena latencia para Latinoamérica
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  XMPP_DOMAIN  = "pinkyrua-xmpp-prosody.fly.dev"
+  USER1_PASS   = "pass_user1"
+  USER2_PASS   = "pass_user2"
+  USER3_PASS   = "pass_user3"
+  USER4_PASS   = "pass_user4"
+  USER5_PASS   = "pass_user5"
+
+# Puerto XMPP principal (STARTTLS)
+[[services]]
+  protocol    = "tcp"
+  internal_port = 5222
+
+  [[services.ports]]
+    port = 5222
+
+  [[services.tcp_checks]]
+    interval = "15s"
+    timeout  = "2s"
+
+# Puerto XMPP TLS directo
+[[services]]
+  protocol      = "tcp"
+  internal_port = 5223
+
+  [[services.ports]]
+    port = 5223
+
+# Server-to-server (opcional)
+[[services]]
+  protocol      = "tcp"
+  internal_port = 5269
+
+  [[services.ports]]
+    port = 5269
+
+# Volumen persistente para datos de usuarios
+[mounts]
+  source      = "prosody_data"
+  destination = "/var/lib/prosody"
